@@ -2,14 +2,24 @@ import { useParams, Link } from 'react-router-dom';
 import { events } from '../data/events';
 import "../components/Events/Events.css";
 
+// reads the event id from the URL using useParams() from React Router
 export default function EventDetail() {
   const { id } = useParams();
   const event = events.find(e => e.id === parseInt(id));
 
+  // if the event is not found, returns an error message
   if (!event) {
-    return <h2>Event not found</h2>;
+    return (
+      <div className="event-not-found">
+        <h2>Event not found</h2>
+        <Link to="/events">
+          <button className="back-button">Back to Events</button>
+        </Link>
+      </div>
+    );
   }
-
+  
+// returns the event detail page
   return (
     <div className="event-detail-page">   
     <div className="event-detail-card">

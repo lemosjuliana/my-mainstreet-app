@@ -3,21 +3,30 @@ import { Link } from 'react-router-dom';
 import './Events.css';
 
 function EventList({ events }) {
+  // State to hold the currently selected category filter. defaults -> All
   const [category, setCategory] = useState('All');
 
-  if (!events || !Array.isArray(events)) {
-    return <p>No events available.</p>;
+  // error handling for events
+  if (!events || !Array.isArray(events) || events.length === 0) {
+    return (
+      <div className="event-not-found">
+        <p>No events available.</p>
+        <Link to="/events">
+          <button className="back-button">Back to Events</button>
+        </Link>
+      </div>
+    );
   }
 
 
-  // Get unique categories
+  // Get unique categories from events
   const categories = ['All', ...Array.from(new Set(events.map(event => event.category)))];
-
+// Filter events based on selected category
   const filteredEvents = category === 'All'
     ? events
     : events.filter(event => event.category === category);
 
-
+// Render the event list
   return (
     <div className="events-container">
       <p className="events-title">Explore the upcoming events. We have events for everyone!</p>

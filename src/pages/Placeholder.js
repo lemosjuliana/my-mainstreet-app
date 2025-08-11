@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import '../App.css'; 
 
+// Just a placeholder page to inform users that some parts of the website are still under development
 export default function Placeholder() {
   return (
     <div className="under-development">

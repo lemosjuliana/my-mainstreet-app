@@ -1,3 +1,5 @@
+// While developing, I'm using a JSON file to store the events data.
+
 export const events = [
   {
     id: 1,

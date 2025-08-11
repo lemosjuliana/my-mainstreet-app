@@ -13,7 +13,9 @@ function AppContent() {
 
   return (
     <div className="App">
-      <Header />
+      {/* Header and Footer are rendered on every page */}
+      <Header /> 
+      {/* Hero section and about section only appear on the home page */}
       {location.pathname === '/' && (
         <>
           <div className="hero">
@@ -33,6 +35,8 @@ function AppContent() {
         </>
       )}
       <div>
+        {/* Routes are rendered here */}
+        {/* Manage what component to render based on the URL */}
         <Routes>
           <Route path="/" element={<EventSpotlight events={events} />} />
           <Route path="/events" element={<EventsPage />} />

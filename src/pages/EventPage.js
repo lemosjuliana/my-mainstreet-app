@@ -3,6 +3,7 @@ import EventList from "../components/Events/EventList";
 import "../components/Events/Events.css";
 import { events } from "../data/events";
 
+// renders the events page from the EventList component
 const EventsPage = () => {
   return (
     <div className="events-page">

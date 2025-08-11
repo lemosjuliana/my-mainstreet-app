@@ -1,3 +1,6 @@
+.event-not-found {
+  padding: 2rem 1rem;
+}
 /* //////////////////// Event List //////////////// */
 .event-list {
   display: grid;

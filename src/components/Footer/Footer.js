@@ -4,6 +4,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFacebook } from '@fortawesome/free-brands-svg-icons';
 import { faPhone, faEnvelope } from '@fortawesome/free-solid-svg-icons';
 
+// Footer component to be used throughout the app
+// I have a link to Facebook, phone number, and email
 function Footer() {
   return (
     <footer>
