@@ -28,6 +28,7 @@ function EventSpotlight({ events }) {
   return (
     <div className="spotlight-container">
       <h2 className="spotlight-title">Featured Events</h2>
+      <p className="spotlight-description">Make sure to check out our featured events!</p>
       <div className="spotlight-card">
         <img src={currentEvent.image} alt={currentEvent.title} className="spotlight-image" />
         <div className="spotlight-content">

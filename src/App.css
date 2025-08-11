@@ -1,5 +1,6 @@
 .App {
   text-align: center;
+  background-color: #335d9a;
 }
 
 .hero {
@@ -13,6 +14,7 @@
     background-attachment: fixed;
     align-items: center;
     justify-content: center;
+    
 }
 .text-hero{
     font-weight: bold;
@@ -21,9 +23,10 @@
     color: white;
     text-shadow: 0 0 10px rgb(88, 87, 87);
     
+    
 }
 .text-hero button {
-  background-color: #2563eb;
+  background-color: #aa4d28;
   color: #ffffff;
   padding: 8px 16px;
   border-radius: 4px;
@@ -34,6 +37,34 @@
 }
 
 .text-hero button:hover {
-  background-color: #0056b3; 
+  background-color: #6c311a; 
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+}
+/* ///////////////////////////////About Mainstreet/////////////////////////// */
+.about {
+  text-align: left;
+  padding: 3rem;
+  background-color: #335d9a;
+  color: white;
+}
+/* ///////////////////////////////Under Development/////////////////////////// */
+.under-development {
+  text-align: center;
+  padding: 50px;
+  margin: 150px;
+}
+
+.home-button {
+  padding: 10px 20px;
+  font-size: 16px;
+  margin-top: 20px;
+  background-color: #aa4d28;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.home-button:hover {
+  background-color: #6c311a; 
 }

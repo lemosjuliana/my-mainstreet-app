@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import './Events.css';
 
 function EventList({ events }) {
@@ -8,37 +9,39 @@ function EventList({ events }) {
     return <p>No events available.</p>;
   }
 
+
+  // Get unique categories
+  const categories = ['All', ...Array.from(new Set(events.map(event => event.category)))];
+
   const filteredEvents = category === 'All'
     ? events
     : events.filter(event => event.category === category);
 
+
   return (
     <div className="events-container">
-      <h1 className="events-title">City Events</h1>
+      <p className="events-title">Explore the upcoming events. We have events for everyone!</p>
       <div className="filter-container">
         <label className="filter-label">Filter by Category:</label>
-        <select
-          className="filter-select"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
-          <option value="All">All</option>
-          <option value="Music">Music</option>
-          <option value="Art">Art</option>
+        <select className="filter-select" value={category} onChange={(e) => setCategory(e.target.value)}>
+          {categories.map((cat) => (
+            <option key={cat} value={cat}>{cat}</option>
+          ))}
         </select>
       </div>
-      <div className="event-grid">
-        {filteredEvents.length === 0 ? (
-          <p className="no-events">No events in this category.</p>
-        ) : (
-          filteredEvents.map(event => (
-            <div key={event.id} className="event-card">
+      <ul className="event-list">
+        {filteredEvents.map((event) => (
+          <li key={event.id}>
+            <div className="event-info">
               <h2 className="event-title">{event.title}</h2>
               <p className="event-category">Category: {event.category}</p>
             </div>
-          ))
-        )}
-      </div>
+            <Link to={`/events/${event.id}`}>
+              <button className="detail-button">Know More</button>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

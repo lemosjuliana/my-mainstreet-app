@@ -1,30 +1,50 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import './Header.css';
+import logoImage from './logo.png';
 
 function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  const handleCloseMenu = () => setIsMenuOpen(false);
+
   return (
     <header className="header">
-      <div className="logo">Mainstreet</div>
+       <div className="logo">
+  <Link to="/">
+    <img src={logoImage} alt="Mainstreet Logo" />
+  </Link>
+</div>
+
       <div
         className={`hamburger ${isMenuOpen ? 'hidden' : ''}`}
         onClick={() => setIsMenuOpen(true)}
       >
         ☰
       </div>
+
       <div
         className={`close-icon ${isMenuOpen ? 'visible' : ''}`}
-        onClick={() => setIsMenuOpen(false)}
+        onClick={handleCloseMenu}
       >
         ✕
       </div>
+
       <nav className={`nav ${isMenuOpen ? 'open' : ''}`}>
-        <a href="/events" className="nav-link">Events</a>
-        <a href="/about" className="nav-link">About</a>
-        <a href="/contact" className="nav-link">Contact</a>
+        <Link to="/events" className="nav-link" onClick={handleCloseMenu}>
+          Events
+        </Link>
+        <Link to="/placeholder" className="nav-link" onClick={handleCloseMenu}>
+          About
+        </Link>
+        <Link to="/placeholder" className="nav-link" onClick={handleCloseMenu}>
+          Contact
+        </Link>
       </nav>
-      <button className="button">Sign In</button>
+
+     <Link to="/placeholder">
+  <button className="button">Sign In</button>
+</Link>
     </header>
   );
 }

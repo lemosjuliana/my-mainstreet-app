@@ -1,66 +1,48 @@
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { useState } from 'react';
-import './App.css';
-
-import EventSpotlight from './components/Events/EventSpotlight';
+import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import { events } from './data/events';
 import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
-import Business from './components/Business/Business';
+import EventSpotlight from './components/Events/EventSpotlight';
+import EventsPage from './pages/EventPage';
+import EventDetail from './pages/EventDetail';
+import UnderDevelopment from './pages/Placeholder';
+import './App.css';
 
-// Sample events data
-const events = [
-  {
-    id: 1,
-    title: 'Summer Festival',
-    category: 'Festival',
-    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
-    featured: true,
-  },
-  {
-    id: 2,
-    title: 'Farmers Market',
-    category: 'Market',
-    image: 'https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80',
-    featured: true,
-  },
-  {
-    id: 3,
-    title: 'Art Walk',
-    category: 'Art',
-    image: 'https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80',
-    featured: false,
-  },
-];
+function AppContent() {
+  const location = useLocation();
 
-function App() {
   return (
-    <Router>
-      <div className="App">
-        <Header />
-        <div className="hero">
-          <div className="text-hero">
-            <h1>Welcome to Gonzales, TX</h1>
-            <Link to="/business">
-              <button>Explore Mainstreet</button>
-            </Link>
+    <div className="App">
+      <Header />
+      {location.pathname === '/' && (
+        <>
+          <div className="hero">
+            <div className="text-hero">
+              <h1>Welcome to Gonzales, TX</h1>
+              <Link to="/placeholder">
+                <button>Explore Mainstreet</button>
+              </Link>
+            </div>
           </div>
-        </div>
-        <div>
-          <Routes>
-            <Route
-              path="/"
-              element={<EventSpotlight events={events} />}
-            />
-            <Route
-              path="/business"
-              element={<div>Business Page</div>} // Add a placeholder for the business page
-            />
-          </Routes>
-        </div>
-        <Footer />
+          <div className="about">
+            <h2>About Main Street</h2>
+            <p>
+              To identify and promote all economic and community opportunities through preservation, organization, design, economic restructuring and promotions in order to provide a more desirable and profitable central business district.
+            </p>
+          </div>
+        </>
+      )}
+      <div>
+        <Routes>
+          <Route path="/" element={<EventSpotlight events={events} />} />
+          <Route path="/events" element={<EventsPage />} />
+          <Route path="/events/:id" element={<EventDetail />} />
+          <Route path="/placeholder" element={<UnderDevelopment />} />
+        </Routes>
       </div>
-    </Router>
+      <Footer />
+    </div>
   );
 }
 
-export default App;
+export default AppContent;

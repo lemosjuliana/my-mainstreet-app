@@ -40,21 +40,26 @@
 
 /* //////////////////// Event Spotlight //////////////// */
 .spotlight-container {
-
-  text-align: center;
+  text-align: left;
+  padding: 3rem;
+  background-color: #f7ecdb;
 }
 .spotlight-title {
-  font-size: 1.75rem;
   font-weight: bold;
   margin-bottom: 1rem;
+}
+.spotlight-description
+{
+  
+  margin-bottom: 3rem;
 }
 .spotlight-card {
   max-width: 800px;
   margin: 0 auto;
-  border: 1px solid #ccc;
   border-radius: 8px;
   background-color: white;
   overflow: hidden;
+  text-align: center;
 }
 .spotlight-image {
   width: 100%;
@@ -87,4 +92,131 @@
 }
 .spotlight-button:hover {
   background-color: #1e40af;
+}
+
+/* //////////////////// Event Listing //////////////// */
+
+.event-list {
+  list-style: none;
+  padding: 2rem;
+  margin: 0;  
+}
+
+.events-page {
+  display: flex;
+  flex-direction: column;
+  padding: 3rem;  
+  background-color: #f7ecdb;
+  text-align: left ;
+}
+
+.event-list li {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.event-list li:last-child {
+  margin-bottom: 0;
+}
+
+.event-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.event-title {
+  margin-bottom: 10px;
+}
+
+.event-category {
+  font-size: 14px;
+  color: #666666;
+}
+
+.detail-button {
+  background-color: #aa4d28;
+  color: #ffffff;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.detail-button:hover {
+  background-color: #6c311a; 
+}
+
+.filter-container {
+  margin-bottom: 20px;
+}
+
+.filter-label {
+  font-size: 16px;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.filter-select {
+  padding: 8px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  width: 200px;
+}
+/* //////////////////// Event Detail //////////////// */
+
+.event-detail-card {
+  max-width: 800px;
+  margin: 3rem auto;
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.event-detail-card h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.event-detail-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.event-detail-card p {
+  font-size: 1rem;
+  color: #555;
+  margin: 0.5rem 0;
+}
+
+.event-detail-card strong {
+  color: #333;
+}
+
+.back-button {
+  margin-top: 2rem;
+  background-color: #aa4d28;
+  color: #ffffff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.back-button:hover {
+  background-color: #6c311a;
 }
