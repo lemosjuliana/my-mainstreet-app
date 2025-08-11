@@ -6,7 +6,7 @@ Now, the web app is a React-based interactive event listing platform for the Mai
 
 To start the test server, run npm start in the project directory. This launches the React development server locally. Then navigate to http://localhost:3000 (or similar) to go to the homepage.
 
-[Software Demo Video](http://youtube.link.goes.here)
+[Software Demo Video](https://youtu.be/wRYY1RdKkFQ?si=26LbA4J6ORV9N4IK)
 
 # Web Pages
 
